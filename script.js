@@ -1,8 +1,3 @@
-console.log("SCRIPT IS WORKING");
-document.addEventListener("keydown", (event) => {
-  console.log(event.key);
-});
-
 const galleryItems = [
   {
     preview:
@@ -60,13 +55,6 @@ const galleryItems = [
       "https://cdn.pixabay.com/photo/2019/05/16/21/10/landscape-4208255_1280.jpg",
     description: "Nature Landscape",
   },
-  {
-    preview:
-      "https://cdn.pixabay.com/photo/2019/05/17/04/35/lighthouse-4208843__340.jpg",
-    original:
-      "https://cdn.pixabay.com/photo/2019/05/17/04/35/lighthouse-4208843_1280.jpg",
-    description: "Lighthouse Coast Sea",
-  },
 ];
 
 const gallery = document.querySelector(".js-gallery");
@@ -81,9 +69,10 @@ const galleryMarkup = galleryItems.map(({ preview, original, description }) => {
 >
   <img
   class="gallery__image"
-  src="${preview}"
+  src=""
   alt="${description}"
   data-source="${original}"
+  data-src="${preview}"
 /></a>
   </li>
   `;
@@ -114,3 +103,22 @@ document.addEventListener("keydown", (event) => {
     lightboxImage.src = "";
   }
 });
+
+// intersection observer
+const images = document.querySelectorAll("[data-src]")
+
+const observer = new IntersectionObserver((entries) => {
+entries.forEach((entry) => {
+  if(entry.isIntersecting){
+    const image = entry.target
+    const imageURL = image.dataset.src
+    image.src = imageURL;
+      observer.unobserve(image)
+}
+})
+})
+
+images.forEach((image) => {
+  observer.observe(image);
+})
+
